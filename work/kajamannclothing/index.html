@@ -32,6 +32,24 @@
     .arrow{ font-size:28px; line-height:1; transform:translateY(-1px) }
     .section-label{ color:#bfbfbf; font-weight:700; text-transform:lowercase }
 
+    /* prawa etykieta "work" jako link */
+.top .section-label{
+  color: var(--muted);
+  font-weight: 700;
+  text-transform: lowercase;
+  text-decoration: none;       /* bez bazowego underline */
+}
+.top .section-label:hover,
+.top .section-label:focus{
+  text-decoration: underline;  /* subtelny hover */
+  text-underline-offset: 3px;
+  text-decoration-thickness: 2px;
+}
+.top .section-label:focus-visible{
+  outline: 3px solid #000;
+  outline-offset: 3px;
+}
+
     /* title + meta */
     .case-title{ font-family:"Archivo Black",system-ui,sans-serif; text-align:center;
                  font-size:clamp(44px,10vw,120px); line-height:1.05; margin:clamp(20px,6vh,40px) 0 8px; letter-spacing:1px; }
@@ -187,9 +205,10 @@
 </div>
 
   <header class="container top">
-    <a class="back" href="/work/" aria-label="Back to work"><span class="arrow">←</span><span>malepszym</span></a>
-    <span class="section-label">work</span>
-  </header>
+  <a class="back" href="/work/" aria-label="Back to work"><span class="arrow">←</span><span>malepszym</span></a>
+  <a class="section-label" href="/work/" aria-label="Go to work">work</a>
+</header>
+
 
 <main class="container">
   <h1 class="case-title reveal from-bottom">kajamann.clothing</h1>
