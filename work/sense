@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SENSE — malepszym</title>
+
+  <!-- Favicons -->
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <meta name="theme-color" content="#eeeeee">
+
+  <!-- SEO -->
+  <link rel="canonical" href="https://malepszym.github.io/work/sense/">
+  <meta name="description" content="SENSE by Kaja Mann — art direction & styling.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SENSE — malepszym">
+  <meta property="og:description" content="Art direction & styling.">
+  <meta property="og:url" content="https://malepszym.github.io/work/sense/">
+  <meta property="og:image" content="https://malepszym.github.io/assets/og-home-v2.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root{ --bg:#eee; --fg:#111; --muted:#9aa0a6; --maxw:1200px; --gap:28px; --offset:6px; --underline:3px }
+    *{ box-sizing:border-box }
+    html,body{ height:100% }
+    body{ margin:0; background:var(--bg); color:var(--fg); font-family:Inter,system-ui,Arial,sans-serif; line-height:1.6; min-height:100vh; display:flex; flex-direction:column }
+    .container{ max-width:var(--maxw); margin:0 auto; padding:clamp(16px,3vw,32px); width:100% }
+
+    /* top */
+    .top{ display:flex; align-items:center; justify-content:space-between }
+    .back{ display:inline-flex; align-items:center; gap:12px; text-decoration:none; color:inherit; font-family:"Archivo Black",system-ui,sans-serif; font-size:22px }
+    .arrow{ font-size:28px; line-height:1; transform:translateY(-1px) }
+    .section-link{ color:#bfbfbf; font-weight:700; text-transform:lowercase; text-decoration:none }
+    .section-link:hover{ text-decoration:underline }
+
+    /* title */
+    .title{ font-family:"Archivo Black",system-ui,sans-serif; text-align:center; font-size:clamp(44px,10vw,112px); line-height:1.05; margin: clamp(24px,6vh,48px) 0 }
+
+    /* responsive 16:9 media */
+    .media-16x9{ position:relative; width:100%; aspect-ratio:16/9; background:#000; border-radius:8px; overflow:hidden }
+    .media-16x9 video{ position:absolute; inset:0; width:100%; height:100%; display:block }
+
+    /* thumbs row (under media) */
+    .thumbs{ display:flex; gap:10px; justify-content:center; margin:18px 0 6px }
+    .thumb{ appearance:none; border:0; padding:0; background:transparent; cursor:pointer; border-radius:8px; overflow:hidden; width:56px; height:56px; outline:2px solid transparent; opacity:.85 }
+    .thumb img{ width:100%; height:100%; object-fit:cover; display:block }
+    .thumb:focus-visible{ outline-color:#000 }
+    .thumb.active{ opacity:1; outline-color:#000 }
+
+    /* 3-up gallery */
+    .gallery{ display:grid; gap:var(--gap); grid-template-columns:repeat(3,1fr); align-items:stretch }
+    @media (max-width:1000px){ .gallery{ grid-template-columns:repeat(2,1fr) } }
+    @media (max-width:640px){ .gallery{ grid-template-columns:1fr } }
+    .frame{ appearance:none; border:0; padding:0; margin:0; background:transparent; line-height:0; cursor:pointer; display:block }
+    .frame img{ display:block; width:100%; height:100%; object-fit:cover }
+
+    /* meta */
+    .meta{ text-align:center; margin:16px 0 8px }
+    .role{ font-family:"Archivo Black",system-ui,sans-serif; font-size:clamp(22px,3vw,32px); margin: 18px 0 6px }
+    .desc{ max-width:900px; margin:10px auto 0; font-size:clamp(14px,1.4vw,16px) }
+
+    /* credits marquee */
+    .credits{ position:relative; overflow:hidden; margin: clamp(10px, 3vh, 22px) 0 0 }
+    .credits::before,.credits::after{ content:""; position:absolute; top:0; bottom:0; width:64px; pointer-events:none }
+    .credits::before{ left:0;  background:linear-gradient(to right, var(--bg), transparent) }
+    .credits::after { right:0; background:linear-gradient(to left,  var(--bg), transparent) }
+    .credits-track{ display:flex; width:max-content; gap:64px; animation:marquee var(--speed,22s) linear infinite; will-change:transform }
+    .credits:hover .credits-track{ animation-play-state:paused }
+    .credits-line{ white-space:nowrap; color:#9aa0a6; font-style:italic; font-size:clamp(14px,1.8vw,20px); letter-spacing:.2px }
+    @keyframes marquee{ from{ transform:translateX(0) } to{ transform:translateX(-50%) } }
+
+    /* lightbox */
+    .lightbox{ position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; gap:8px; background:rgba(0,0,0,.75); padding:24px }
+    .lightbox.open{ display:flex }
+    .lb-track{ position:relative; width:min(1200px,96vw); height:min(86vh,900px); overflow-x:auto; scroll-snap-type:x mandatory; display:flex; gap:0; background:#111 }
+    .lb-track img{ flex:0 0 100%; height:100%; object-fit:contain; scroll-snap-align:center; background:#111 }
+    .lb-btn{ appearance:none; border:0; background:rgba(255,255,255,.85); color:#111; width:42px; height:42px; border-radius:999px; font-size:24px; display:grid; place-items:center; cursor:pointer }
+    .lb-btn:hover{ background:#fff }
+    .lb-close{ position:absolute; top:16px; right:16px }
+    .lb-prev,.lb-next{ align-self:center }
+    .lb-prev{ order:-1 }.lb-next{ order:2 }
+    @media (max-width: 900px){ .lb-thumbs{ display:none } }
+
+    /* footer */
+    footer{ margin-top:auto; border-top:1px solid #e5e5e5 }
+    footer .container{ color:#9aa0a6; font-size:14px }
+    footer .foot{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap }
+    footer .socials{ display:flex; align-items:center; gap:10px }
+    footer .socials a{ color:inherit; text-decoration:none }
+    footer .socials a:hover{ text-decoration:underline }
+    footer .socials .sep{ opacity:.6; user-select:none }
+    @media (max-width:520px){ footer .foot{ justify-content:center; gap:8px } }
+
+    /* animated underline */
+    .link-underline{ position:relative; text-decoration:none; color:inherit }
+    .link-underline::after{ content:""; position:absolute; left:0; bottom:calc(var(--offset)*-1); height:var(--underline); width:0; background:currentColor; transition:width .25s ease }
+    .link-underline:hover::after{ width:100% }
+
+    /* reveal on scroll */
+    .reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; will-change:opacity,transform }
+    .reveal.in{ opacity:1; transform:none }
+    .from-left{ transform:translateX(-24px) }
+    .from-right{ transform:translateX(24px) }
+    .from-bottom{ transform:translateY(16px) }
+    .reveal.in.from-left,.reveal.in.from-right,.reveal.in.from-bottom{ transform:none }
+    .delay-1{ transition-delay:.10s } .delay-2{ transition-delay:.22s } .delay-3{ transition-delay:.34s } .delay-4{ transition-delay:.46s }
+    @media (prefers-reduced-motion:reduce){ .reveal{ opacity:1; transform:none; transition:none } }
+
+    /* PRELOADER (spójny z resztą) */
+    #preloader{ position:fixed; inset:0; z-index:9999; display:grid; place-items:center; background:var(--bg); color:var(--fg); transition:opacity .4s ease, visibility .4s ease }
+    #preloader.hidden{ opacity:0; visibility:hidden }
+    #preloader svg{ width:clamp(120px,26vw,260px); height:auto; display:block }
+    #preloader .mm{ font-family:"Archivo Black",system-ui,sans-serif; font-size:180px; fill:transparent; stroke:currentColor; stroke-width:10; stroke-linejoin:round; paint-order:stroke fill; stroke-dasharray:1400; stroke-dashoffset:1400 }
+    #preloader .mm.loop{ animation:mm-seq 2.2s ease-in-out infinite }
+    #preloader .mm.finalize{ animation:mm-fill-final .35s ease-out forwards }
+    @keyframes mm-seq{ 0%{stroke-dashoffset:1400;fill:transparent} 40%{stroke-dashoffset:0;fill:transparent} 58%,72%{fill:currentColor} 90%{fill:transparent} 100%{stroke-dashoffset:1400;fill:transparent} }
+    @keyframes mm-fill-final{ to{ stroke-dashoffset:0; fill:currentColor } }
+    @media (prefers-reduced-motion:reduce){ #preloader .mm{ stroke-dashoffset:0; fill:currentColor } #preloader .mm.loop,#preloader .mm.finalize{ animation:none } }
+  </style>
+</head>
+
+<body class="preload">
+  <!-- PRELOADER -->
+  <div id="preloader" role="status" aria-live="polite">
+    <svg viewBox="0 0 600 240" aria-label="Loading">
+      <text x="50%" y="58%" text-anchor="middle" class="mm">mm</text>
+    </svg>
+  </div>
+
+  <!-- HEADER -->
+  <header class="container top">
+    <a class="back" href="/work/" aria-label="Back to work"><span class="arrow">←</span><span>malepszym</span></a>
+    <a class="section-link" href="/work/">work</a>
+  </header>
+
+  <main class="container">
+    <h1 class="title reveal from-bottom">SENSE by Kaja Mann</h1>
+
+    <!-- Video -->
+    <div class="media-16x9 reveal from-bottom delay-1">
+      <video playsinline preload="metadata" poster="/assets/work/sense-poster.jpg" controls>
+        <!-- ładowane leniwie przez JS -->
+        <source data-src="/assets/work/sense.webm" type="video/webm">
+        <source data-src="/assets/work/sense.mp4"  type="video/mp4">
+      </video>
+    </div>
+
+    <!-- Opis -->
+    <div class="meta reveal from-bottom delay-2">
+      <p class="role">art direction · styling</p>
+      <p class="desc">
+        the sense collection by kaja mann explores clothing as a multisensory experience, using natural linen and botanical dyes to connect the wearer with nature. the film translates that philosophy into a visual narrative of mindful dressing and calm presence.
+      </p>
+      <p class="desc">
+        as art director and stylist, i built the visual world around the collection – shaping its mood, selecting locations, and casting models to reflect its organic character. i styled each look to harmonize with the setting – heath fields and an apple orchard – and worked closely with the production team to ensure every detail aligned with the film’s atmosphere and intention.
+      </p>
+    </div>
+
+    <!-- 3 miniatury + klik do lightboxa -->
+    <div class="gallery" id="gallery"></div>
+    <div class="thumbs reveal from-bottom delay-3" id="thumbs" aria-label="Miniatures"></div>
+
+    <!-- Credits -->
+    <div class="credits reveal from-bottom delay-4" aria-label="Project credits">
+      <div class="credits-track">
+        <div class="credits-line">anna ryń – kaja mann – natalia kraskowska – kinga mróz – youssef mongach</div>
+        <div class="credits-line" aria-hidden="true">anna ryń – kaja mann – natalia kraskowska – kinga mróz – youssef mongach</div>
+      </div>
+    </div>
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Gallery">
+    <button class="lb-btn lb-prev" aria-label="Previous">‹</button>
+    <div class="lb-track" id="lbTrack" tabindex="0"></div>
+    <div class="lb-thumbs" id="lbThumbs" aria-label="Thumbnails"></div>
+    <button class="lb-btn lb-next" aria-label="Next">›</button>
+    <button class="lb-btn lb-close" id="lbClose" aria-label="Close">×</button>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="foot">
+        <div>© <span id="y"></span> malepszym</div>
+        <nav class="socials" aria-label="social links">
+          <a href="http://instagram.com/malepszym" target="_blank" rel="noopener noreferrer">instagram</a>
+          <span class="sep">/</span>
+          <a href="https://www.linkedin.com/in/martyna-malepszy-616598207/" target="_blank" rel="noopener noreferrer">linkedin</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <!-- SCRIPTS -->
+  <script>
+    // rok
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    // reveal on scroll
+    (() => {
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const els = document.querySelectorAll('.reveal');
+      if (reduce){ els.forEach(el => el.classList.add('in')); return; }
+      const io = new IntersectionObserver((entries)=>{
+        entries.forEach(e=>{
+          if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+        });
+      }, { threshold: .15, rootMargin: '0px 0px -10% 0px' });
+      els.forEach(el => io.observe(el));
+    })();
+
+    // PRELOADER finish
+    (() => {
+      const pre = document.getElementById('preloader');
+      const logo = pre?.querySelector('.mm');
+      logo && logo.classList.add('loop');
+
+      const MIN_SHOW=450, MAX_WAIT=3500;
+      function waitForImage(img){
+        if (img.complete && img.naturalWidth>0){ return img.decode?img.decode().catch(()=>{}):Promise.resolve(); }
+        return new Promise(res=>{
+          img.addEventListener('load', async()=>{ if(img.decode){try{await img.decode();}catch(e){}} res(); },{once:true});
+          img.addEventListener('error', res, {once:true});
+        });
+      }
+      (async function init(){
+        const start = performance.now();
+        const critical = Array.from(document.querySelectorAll('.gallery img')).slice(0,3);
+        const fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
+        const imgsReady  = Promise.allSettled(critical.map(waitForImage));
+        await Promise.race([ Promise.all([fontsReady, imgsReady]), new Promise(r=>setTimeout(r,MAX_WAIT)) ]);
+        const elapsed = performance.now() - start;
+        const wait = Math.max(0, MIN_SHOW - elapsed);
+        setTimeout(()=>{
+          if(logo){ logo.classList.remove('loop'); logo.classList.add('finalize'); }
+          setTimeout(()=>{ pre.classList.add('hidden'); pre.addEventListener('transitionend',()=>pre.remove(),{once:true}); }, 380);
+        }, wait);
+      })();
+    })();
+
+    // zdejmij klasę preload po pełnym załadowaniu — żeby reveal też zadziałał na wideo/poster
+    window.addEventListener('load', ()=>{ requestAnimationFrame(()=> document.body.classList.remove('preload')); });
+
+    // Lazy-hydration video sources
+    (() => {
+      const v = document.querySelector('.media-16x9 > video');
+      if(!v) return;
+      const hydrate = () => {
+        v.querySelectorAll('source[data-src]').forEach(s=>{ s.src = s.dataset.src; s.removeAttribute('data-src'); });
+        v.load();
+      };
+      if (!('IntersectionObserver' in window)){ hydrate(); return; }
+      const io = new IntersectionObserver((entries,obs)=>{
+        entries.forEach(e=>{ if(e.isIntersecting){ hydrate(); obs.unobserve(e.target); } });
+      }, { rootMargin: '200px 0px' });
+      io.observe(v);
+    })();
+
+    // IMAGES for gallery/lightbox
+    const IMAGES = [
+      '/assets/work/s1.jpg','/assets/work/s2.jpg','/assets/work/s3.jpg',
+      '/assets/work/s4.jpg','/assets/work/s5.jpg','/assets/work/s6.jpg','/assets/work/s7.jpg'
+    ];
+
+    // Build 3-up gallery + thumbs below video (as preview)
+    (function(){
+      const gallery = document.getElementById('gallery');
+      const thumbs  = document.getElementById('thumbs');
+
+      // pokaż 3 pierwsze jako „kafelki”
+      IMAGES.slice(0,3).forEach((src,i)=>{
+        const b=document.createElement('button');
+        b.className=`frame reveal ${['from-left','from-bottom','from-right'][i]} delay-${i+1}`;
+        b.type='button';
+        b.innerHTML=`<img src="${src}" alt="SENSE — photo ${i+1}">`;
+        b.addEventListener('click', ()=> openLightbox(i));
+        gallery.appendChild(b);
+      });
+
+      // rząd miniaturek (do lightboxa)
+      IMAGES.forEach((src,i)=>{
+        const t=document.createElement('button');
+        t.className='thumb'; t.type='button';
+        t.innerHTML=`<img src="${src}" alt="">`;
+        t.addEventListener('click', ()=> openLightbox(i));
+        thumbs.appendChild(t);
+      });
+    })();
+
+    // Lightbox with thumbs (same behavior as other case pages)
+    const overlay = document.getElementById('lightbox');
+    const track   = document.getElementById('lbTrack');
+    const tbar    = document.getElementById('lbThumbs');
+    const btnPrev = document.querySelector('.lb-prev');
+    const btnNext = document.querySelector('.lb-next');
+    const btnClose= document.getElementById('lbClose');
+    let index = 0;
+
+    function renderTrack(){
+      if(track.childElementCount) return;
+      IMAGES.forEach((src,i)=>{
+        const img=new Image();
+        img.src=src; img.alt=`Photo ${i+1}`;
+        track.appendChild(img);
+
+        // build lightbox thumbs
+        const th=document.createElement('button');
+        th.className='thumb lb-thumb'; th.type='button';
+        th.innerHTML=`<img src="${src}" alt="">`;
+        th.addEventListener('click', ()=> jumpTo(i,'auto'));
+        tbar.appendChild(th);
+      });
+    }
+    function updateThumbsActive(){
+      const items = tbar.querySelectorAll('.lb-thumb');
+      items.forEach((el,i)=> el.classList.toggle('active', i===index));
+      const active = items[index];
+      if(active){
+        const center = active.offsetLeft - (tbar.clientWidth/2 - active.clientWidth/2);
+        tbar.scrollTo({ left: Math.max(0, center), behavior:'smooth' });
+      }
+    }
+    function jumpTo(i, behavior='smooth'){
+      index = (i + IMAGES.length) % IMAGES.length;
+      track.scrollTo({ left: track.clientWidth * index, behavior });
+      updateThumbsActive();
+    }
+    function openLightbox(i=0){
+      renderTrack();
+      overlay.classList.add('open');
+      jumpTo(i, 'auto');
+      track.focus({preventScroll:true});
+      document.body.style.overflow='hidden';
+    }
+    function closeLightbox(){
+      overlay.classList.remove('open');
+      document.body.style.overflow='';
+    }
+    function go(delta){ jumpTo(index + delta); }
+
+    btnPrev.addEventListener('click', ()=>go(-1));
+    btnNext.addEventListener('click', ()=>go(1));
+    btnClose.addEventListener('click', closeLightbox);
+    overlay.addEventListener('click', (e)=>{ if(e.target===overlay) closeLightbox(); });
+    window.addEventListener('keydown', (e)=>{
+      if(!overlay.classList.contains('open')) return;
+      if(e.key==='Escape') closeLightbox();
+      if(e.key==='ArrowRight') go(1);
+      if(e.key==='ArrowLeft')  go(-1);
+    });
+    track.addEventListener('scroll', ()=>{
+      index = Math.round(track.scrollLeft / track.clientWidth);
+      updateThumbsActive();
+    });
+
+    // normalize credits speed
+    (function(){
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      const PX_PER_SEC = 80, MIN_SEC = 12;
+      function normalize(){
+        document.querySelectorAll('.credits').forEach(c=>{
+          const t=c.querySelector('.credits-track'); if(!t) return;
+          const dist=t.scrollWidth/2; const dur=Math.max(MIN_SEC, dist/PX_PER_SEC);
+          t.style.setProperty('--speed', `${dur}s`);
+        });
+      }
+      (document.fonts?.ready || Promise.resolve()).then(normalize);
+      addEventListener('resize', normalize);
+    })();
+  </script>
+</body>
+</html>
