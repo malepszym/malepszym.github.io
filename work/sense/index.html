@@ -146,6 +146,21 @@
     @keyframes mm-seq{ 0%{stroke-dashoffset:1400;fill:transparent} 40%{stroke-dashoffset:0;fill:transparent} 58%,72%{fill:currentColor} 90%{fill:transparent} 100%{stroke-dashoffset:1400;fill:transparent} }
     @keyframes mm-fill-final{ to{ stroke-dashoffset:0; fill:currentColor } }
     @media (prefers-reduced-motion:reduce){ #preloader .mm{ stroke-dashoffset:0; fill:currentColor } #preloader .mm.loop,#preloader .mm.finalize{ animation:none } }
+  /* CTA pod creditsami */
+.cta-collab{
+  margin: clamp(28px, 10vh, 80px) 0;
+  text-align: center;
+}
+.cta-collab .collab-link{
+  display:inline-block;
+  font-family: "Archivo Black", system-ui, sans-serif;
+  font-size: clamp(32px, 6vw, 56px);
+  line-height: 1.05;
+  letter-spacing: .5px;
+  color: var(--fg);
+  text-decoration: none; /* underline rysuje .link-underline */
+}
+
   </style>
 </head>
 
@@ -203,6 +218,10 @@
       <button class="lb-btn" id="lbNext" aria-label="Next">›</button>
       <button class="lb-btn lb-close" id="lbClose" aria-label="Close">×</button>
     </div>
+    <section class="cta-collab">
+  <a class="collab-link link-underline" href="/contact/">let’s collab!</a>
+</section>
+
   </main>
 
   <!-- FOOTER -->
