@@ -235,6 +235,15 @@
   .delay-3{ transition-delay:.34s }
   .delay-4{ transition-delay:.46s }
   @media (prefers-reduced-motion:reduce){ .reveal{ opacity:1; transform:none; transition:none } }
+/* podczas preload wymuś stan „ukryty” */
+.preload .reveal{
+  opacity: 0;
+  transform: translateY(16px);
+}
+.preload .reveal.in{
+  opacity: 0;
+  transform: translateY(16px);
+}
 
   /* footer */
   footer{ margin-top:auto; border-top:1px solid #e5e5e5 }
@@ -471,7 +480,7 @@
 
 </style>
 </head>
-<body>
+<body class="preload">
   <div id="preloader" role="status" aria-live="polite">
   <svg viewBox="0 0 600 240" width="240" height="96" aria-label="Loading">
     <text x="50%" y="58%" text-anchor="middle" class="mm">mm</text>
@@ -509,7 +518,6 @@
       </div>
     </div>
   </div>
-</div>
     
     <!-- PROJECT 1 — Remains -->
     <div class="project-block">
@@ -960,6 +968,13 @@
 
   videos.forEach(v => io.observe(v));
 })();
+</script>
+<script>
+  window.addEventListener('load', () => {
+    requestAnimationFrame(() => {
+      document.body.classList.remove('preload');
+    });
+  });
 </script>
 
 </body>
