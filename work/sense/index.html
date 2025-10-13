@@ -386,5 +386,82 @@
       addEventListener('resize', normalize);
     })();
   </script>
+  <script>
+(() => {
+  /* ===== Lazy-hydrate wideo po dojściu do sekcji ===== */
+  const videos = document.querySelectorAll('.media-16x9 > video');
+  function hydrateVideo(v){
+    const sources = v.querySelectorAll('source[data-src]');
+    sources.forEach(s => { s.src = s.dataset.src; s.removeAttribute('data-src'); });
+    v.load();
+  }
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((entries, obs)=>{
+      entries.forEach(entry=>{
+        if (!entry.isIntersecting) return;
+        hydrateVideo(entry.target);
+        obs.unobserve(entry.target);
+      });
+    }, { rootMargin:'200px 0px' });
+    videos.forEach(v => io.observe(v));
+  } else {
+    videos.forEach(hydrateVideo);
+  }
+
+  /* ===== Galeria miniatur → Lightbox ===== */
+  const IMAGES = [
+    '/assets/work/s1.jpg','/assets/work/s2.jpg','/assets/work/s3.jpg',
+    '/assets/work/s4.jpg','/assets/work/s5.jpg','/assets/work/s6.jpg','/assets/work/s7.jpg'
+  ];
+
+  const thumbs = document.getElementById('thumbs');
+  const overlay = document.getElementById('lightbox');
+  const imgEl   = document.getElementById('lbImg');
+  const prevBtn = document.getElementById('lbPrev');
+  const nextBtn = document.getElementById('lbNext');
+  const closeBtn= document.getElementById('lbClose');
+
+  let index = 0;
+
+  // zbuduj rząd miniaturek
+  IMAGES.forEach((src, i) => {
+    const b = document.createElement('button');
+    b.className = 'thumb'; b.type='button'; b.setAttribute('aria-label',`Open photo ${i+1}`);
+    b.innerHTML = `<img src="${src}" alt="">`;
+    b.addEventListener('click', () => openLightbox(i));
+    thumbs.appendChild(b);
+  });
+
+  function show(i){
+    index = (i + IMAGES.length) % IMAGES.length;
+    imgEl.src = IMAGES[index];
+    // aktywna miniatura
+    thumbs.querySelectorAll('.thumb').forEach((t, k)=> t.classList.toggle('active', k === index));
+  }
+  function openLightbox(i=0){
+    overlay.classList.add('open');
+    document.body.classList.add('no-scroll');
+    show(i);
+    imgEl.focus({preventScroll:true});
+  }
+  function closeLightbox(){
+    overlay.classList.remove('open');
+    document.body.classList.remove('no-scroll');
+  }
+  function go(delta){ show(index + delta); }
+
+  prevBtn.addEventListener('click', ()=>go(-1));
+  nextBtn.addEventListener('click', ()=>go(1));
+  closeBtn.addEventListener('click', closeLightbox);
+  overlay.addEventListener('click', (e)=>{ if(e.target === overlay) closeLightbox(); });
+  window.addEventListener('keydown', (e)=>{
+    if(!overlay.classList.contains('open')) return;
+    if(e.key === 'Escape') closeLightbox();
+    if(e.key === 'ArrowRight') go(1);
+    if(e.key === 'ArrowLeft')  go(-1);
+  });
+})();
+</script>
+
 </body>
 </html>
