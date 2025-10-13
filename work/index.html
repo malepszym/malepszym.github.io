@@ -16,7 +16,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png<">
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
   <meta name="theme-color" content="#eeeeee">
 
@@ -463,7 +463,11 @@
   object-fit: cover;   /* zmień na 'contain' jeśli nie chcesz cropu */
   display: block; border: 0;
 }
-
+/* łagodniejsze wejście dla wideo */
+.media-16x9.reveal{
+  transition-duration: .7s;                 /* domyślnie .6s – możesz zmienić */
+  transition-timing-function: cubic-bezier(.22,.61,.36,1);
+}
 
 </style>
 </head>
