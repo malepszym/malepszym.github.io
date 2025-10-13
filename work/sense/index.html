@@ -40,73 +40,83 @@
     .section-link{ color:#bfbfbf; font-weight:700; text-transform:lowercase; text-decoration:none }
     .section-link:hover{ text-decoration:underline }
 
-    /* title */
-    /* tytuł – mniejszy, żeby trzymał jedną linię na desktopie */
-.title{
-  font-family:"Archivo Black",system-ui,sans-serif;
-  text-align:center;
-  font-size: clamp(36px, 6.2vw, 64px);
-  line-height:1.05;
-  margin: clamp(18px,4vh,28px) 0 18px;
-}
-    /* proporcje 16:9 dla wideo */
-.media-16x9{
-  position:relative; width:100%; aspect-ratio:16/9;
-  background:#000; border-radius:8px; overflow:hidden;
-}
-.media-16x9 video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+    /* Title – mniejszy, jedna linia na desktopie */
+    .title{
+      font-family:"Archivo Black",system-ui,sans-serif;
+      text-align:center;
+      font-size: clamp(36px, 6.2vw, 64px);
+      line-height:1.05;
+      margin: clamp(18px,4vh,28px) 0 18px;
+    }
 
-/* rząd miniaturek */
-.thumbs{
-  display:flex; gap:10px; justify-content:center;
-  margin: 14px 0 8px;
-}
-.thumb{
-  appearance:none; border:0; padding:0; background:transparent; cursor:pointer;
-  width:56px; height:56px; border-radius:8px; overflow:hidden;
-  outline:2px solid transparent; opacity:.9;
-}
-.thumb img{ display:block; width:100%; height:100%; object-fit:cover }
-.thumb:focus-visible{ outline-color:#000 }
-.thumb.active{ opacity:1; outline-color:#000 }
+    /* Wideo 16:9 */
+    .media-16x9{
+      position:relative; width:100%; aspect-ratio:16/9;
+      background:#000; border-radius:8px; overflow:hidden;
+    }
+    .media-16x9 video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 
-/* PROSTY, ŁADNY LIGHTBOX: jedno zdjęcie na środku + strzałki */
-.lightbox{
-  position:fixed; inset:0; z-index:50; display:none;
-  align-items:center; justify-content:center; gap:12px;
-  background:rgba(0,0,0,.75); padding:24px;
-}
-.lightbox.open{ display:flex }
-.lb-stage{
-  position:relative; width:min(1200px,96vw); height:min(86vh,900px);
-  display:grid; place-items:center; background:#111;
-}
-.lb-stage img{ max-width:100%; max-height:100%; object-fit:contain; display:block; background:#111 }
-.lb-btn{
-  appearance:none; border:0; background:rgba(255,255,255,.85); color:#111;
-  width:42px; height:42px; border-radius:999px; font-size:24px;
-  display:grid; place-items:center; cursor:pointer;
-}
-.lb-btn:hover{ background:#fff }
-.lb-close{ position:absolute; top:16px; right:16px }
+    /* Miniatury pod wideo */
+    .thumbs{
+      display:flex; gap:10px; justify-content:center;
+      margin:14px 0 8px;
+    }
+    .thumb{
+      appearance:none; border:0; padding:0; background:transparent; cursor:pointer;
+      width:56px; height:56px; border-radius:8px; overflow:hidden;
+      outline:2px solid transparent; opacity:.9;
+    }
+    .thumb img{ display:block; width:100%; height:100%; object-fit:cover }
+    .thumb:focus-visible{ outline-color:#000 }
+    .thumb.active{ opacity:1; outline-color:#000 }
 
+    /* Opis */
+    .case-role{
+      font-family:"Archivo Black", system-ui, sans-serif;
+      font-size:clamp(18px,3vw,28px);
+      line-height:1.08; margin:12px 0 6px; text-align:center;
+    }
+    .meta .desc{
+      max-width:900px; margin:10px auto 0;
+      font-size:clamp(14px,1.4vw,16px); text-align:center;
+    }
 
-    /* footer */
-    footer{ margin-top:auto; border-top:1px solid #e5e5e5 }
-    footer .container{ color:#9aa0a6; font-size:14px }
-    footer .foot{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap }
-    footer .socials{ display:flex; align-items:center; gap:10px }
-    footer .socials a{ color:inherit; text-decoration:none }
-    footer .socials a:hover{ text-decoration:underline }
-    footer .socials .sep{ opacity:.6; user-select:none }
-    @media (max-width:520px){ footer .foot{ justify-content:center; gap:8px } }
+    /* Credits jak u Ciebie */
+    .credits{position:relative; overflow:hidden; margin: clamp(10px, 3vh, 22px) 0 0}
+    .credits::before,.credits::after{content:"";position:absolute;top:0;bottom:0;width:64px;pointer-events:none}
+    .credits::before{left:0;background:linear-gradient(to right, var(--bg), transparent)}
+    .credits::after{right:0;background:linear-gradient(to left, var(--bg), transparent)}
+    .credits-track{display:flex;width:max-content;gap:64px;animation:marquee var(--speed,22s) linear infinite;will-change:transform}
+    .credits:hover .credits-track{animation-play-state:paused}
+    .credits-line{white-space:nowrap;color:#9aa0a6;font-style:italic;font-size:clamp(14px,1.8vw,20px);letter-spacing:.2px}
+    @keyframes marquee{ from{transform:translateX(0)} to{transform:translateX(-50%)} }
 
-    /* animated underline */
+    /* PROSTY LIGHTBOX: jedno zdjęcie + strzałki */
+    .lightbox{
+      position:fixed; inset:0; z-index:50; display:none;
+      align-items:center; justify-content:center; gap:12px;
+      background:rgba(0,0,0,.75); padding:24px;
+    }
+    .lightbox.open{ display:flex }
+    .lb-stage{
+      position:relative; width:min(1200px,96vw); height:min(86vh,900px);
+      display:grid; place-items:center; background:#111; border-radius:8px;
+    }
+    .lb-stage img{ max-width:100%; max-height:100%; object-fit:contain; display:block; background:#111 }
+    .lb-btn{
+      appearance:none; border:0; background:rgba(255,255,255,.85); color:#111;
+      width:42px; height:42px; border-radius:999px; font-size:24px;
+      display:grid; place-items:center; cursor:pointer;
+    }
+    .lb-btn:hover{ background:#fff }
+    .lb-close{ position:absolute; top:16px; right:16px }
+
+    /* Underline */
     .link-underline{ position:relative; text-decoration:none; color:inherit }
     .link-underline::after{ content:""; position:absolute; left:0; bottom:calc(var(--offset)*-1); height:var(--underline); width:0; background:currentColor; transition:width .25s ease }
     .link-underline:hover::after{ width:100% }
 
-    /* reveal on scroll */
+    /* Reveal */
     .reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; will-change:opacity,transform }
     .reveal.in{ opacity:1; transform:none }
     .from-left{ transform:translateX(-24px) }
@@ -116,7 +126,17 @@
     .delay-1{ transition-delay:.10s } .delay-2{ transition-delay:.22s } .delay-3{ transition-delay:.34s } .delay-4{ transition-delay:.46s }
     @media (prefers-reduced-motion:reduce){ .reveal{ opacity:1; transform:none; transition:none } }
 
-    /* PRELOADER (spójny z resztą) */
+    /* Footer */
+    footer{ margin-top:auto; border-top:1px solid #e5e5e5 }
+    footer .container{ color:#9aa0a6; font-size:14px }
+    footer .foot{ display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap }
+    footer .socials{ display:flex; align-items:center; gap:10px }
+    footer .socials a{ color:inherit; text-decoration:none }
+    footer .socials a:hover{ text-decoration:underline }
+    footer .socials .sep{ opacity:.6; user-select:none }
+    @media (max-width:520px){ footer .foot{ justify-content:center; gap:8px } }
+
+    /* PRELOADER */
     #preloader{ position:fixed; inset:0; z-index:9999; display:grid; place-items:center; background:var(--bg); color:var(--fg); transition:opacity .4s ease, visibility .4s ease }
     #preloader.hidden{ opacity:0; visibility:hidden }
     #preloader svg{ width:clamp(120px,26vw,260px); height:auto; display:block }
@@ -129,7 +149,7 @@
   </style>
 </head>
 
-<body class="preload">
+<body>
   <!-- PRELOADER -->
   <div id="preloader" role="status" aria-live="polite">
     <svg viewBox="0 0 600 240" aria-label="Loading">
@@ -146,54 +166,44 @@
   <main class="container">
     <h1 class="title reveal from-bottom">SENSE by Kaja Mann</h1>
 
-<!-- WIDEO -->
-<div class="media-16x9 reveal from-bottom delay-1">
-  <video playsinline preload="metadata" poster="/assets/work/sense-poster.jpg" controls>
-    <source data-src="/assets/work/sense.webm" type="video/webm">
-    <source data-src="/assets/work/sense.mp4"  type="video/mp4">
-  </video>
-</div>
+    <!-- WIDEO -->
+    <div class="media-16x9 reveal from-bottom delay-1">
+      <video playsinline preload="metadata" poster="/assets/work/sense-poster.jpg" controls>
+        <source data-src="/assets/work/sense.webm" type="video/webm">
+        <source data-src="/assets/work/sense.mp4"  type="video/mp4">
+      </video>
+    </div>
 
-<!-- MINIATURY GALERII (TUŻ POD WIDEO) -->
-<div class="thumbs reveal from-bottom delay-2" id="thumbs" aria-label="Miniatures"></div>
+    <!-- MINIATURY -->
+    <div class="thumbs reveal from-bottom delay-2" id="thumbs" aria-label="Miniatures"></div>
 
-<!-- OPIS -->
-<div class="meta reveal from-bottom delay-3">
-  <p class="case-role">art direction · styling</p>
-  <p class="desc">
-    the sense collection by kaja mann explores clothing as a multisensory experience, using natural linen and botanical dyes to connect the wearer with nature. the film translates that philosophy into a visual narrative of mindful dressing and calm presence.
-  </p>
-  <p class="desc">
-    as art director and stylist, i built the visual world around the collection – shaping its mood, selecting locations, and casting models to reflect its organic character. i styled each look to harmonize with the setting – heath fields and an apple orchard – and worked closely with the production team to ensure every detail aligned with the film’s atmosphere and intention.
-  </p>
-</div>
+    <!-- OPIS -->
+    <div class="meta reveal from-bottom delay-3">
+      <p class="case-role">art direction · styling</p>
+      <p class="desc">
+        the sense collection by kaja mann explores clothing as a multisensory experience, using natural linen and botanical dyes to connect the wearer with nature. the film translates that philosophy into a visual narrative of mindful dressing and calm presence.
+      </p>
+      <p class="desc">
+        as art director and stylist, i built the visual world around the collection – shaping its mood, selecting locations, and casting models to reflect its organic character. i styled each look to harmonize with the setting – heath fields and an apple orchard – and worked closely with the production team to ensure every detail aligned with the film’s atmosphere and intention.
+      </p>
+    </div>
 
-<!-- CREDITS -->
-<div class="credits reveal from-bottom delay-4" aria-label="Project credits">
-  <div class="credits-track" style="--speed: 24s;">
-    <div class="credits-line">anna ryń – kaja mann – natalia kraskowska – kinga mróz – youssef mongach</div>
-    <div class="credits-line" aria-hidden="true">anna ryń – kaja mann – natalia kraskowska – kinga mróz – youssef mongach</div>
-  </div>
-</div>
-    
-<!-- LIGHTBOX -->
-<div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Gallery">
-  <button class="lb-btn" id="lbPrev" aria-label="Previous">‹</button>
-  <div class="lb-stage"><img id="lbImg" alt=""></div>
-  <button class="lb-btn" id="lbNext" aria-label="Next">›</button>
-  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">×</button>
-</div>
+    <!-- CREDITS -->
+    <div class="credits reveal from-bottom delay-4" aria-label="Project credits">
+      <div class="credits-track" style="--speed: 24s;">
+        <div class="credits-line">anna ryń – kaja mann – natalia kraskowska – kinga mróz – youssef mongach</div>
+        <div class="credits-line" aria-hidden="true">anna ryń – kaja mann – natalia kraskowska – kinga mróz – youssef mongach</div>
+      </div>
+    </div>
 
+    <!-- LIGHTBOX (JEDEN!) -->
+    <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Gallery">
+      <button class="lb-btn" id="lbPrev" aria-label="Previous">‹</button>
+      <div class="lb-stage"><img id="lbImg" alt=""></div>
+      <button class="lb-btn" id="lbNext" aria-label="Next">›</button>
+      <button class="lb-btn lb-close" id="lbClose" aria-label="Close">×</button>
+    </div>
   </main>
-
-  <!-- LIGHTBOX -->
-  <div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Gallery">
-    <button class="lb-btn lb-prev" aria-label="Previous">‹</button>
-    <div class="lb-track" id="lbTrack" tabindex="0"></div>
-    <div class="lb-thumbs" id="lbThumbs" aria-label="Thumbnails"></div>
-    <button class="lb-btn lb-next" aria-label="Next">›</button>
-    <button class="lb-btn lb-close" id="lbClose" aria-label="Close">×</button>
-  </div>
 
   <!-- FOOTER -->
   <footer>
@@ -211,55 +221,37 @@
 
   <!-- SCRIPTS -->
   <script>
-    // rok
+    /* Rok */
     document.getElementById('y').textContent = new Date().getFullYear();
 
-    // reveal on scroll
+    /* Reveal on scroll */
     (() => {
       const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const els = document.querySelectorAll('.reveal');
       if (reduce){ els.forEach(el => el.classList.add('in')); return; }
       const io = new IntersectionObserver((entries)=>{
-        entries.forEach(e=>{
-          if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-        });
+        entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
       }, { threshold: .15, rootMargin: '0px 0px -10% 0px' });
       els.forEach(el => io.observe(el));
     })();
 
-    // PRELOADER finish
+    /* PRELOADER finish (prosty) */
     (() => {
       const pre = document.getElementById('preloader');
       const logo = pre?.querySelector('.mm');
       logo && logo.classList.add('loop');
-
-      const MIN_SHOW=450, MAX_WAIT=3500;
-      function waitForImage(img){
-        if (img.complete && img.naturalWidth>0){ return img.decode?img.decode().catch(()=>{}):Promise.resolve(); }
-        return new Promise(res=>{
-          img.addEventListener('load', async()=>{ if(img.decode){try{await img.decode();}catch(e){}} res(); },{once:true});
-          img.addEventListener('error', res, {once:true});
-        });
-      }
-      (async function init(){
-        const start = performance.now();
-        const critical = Array.from(document.querySelectorAll('.gallery img')).slice(0,3);
-        const fontsReady = (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve();
-        const imgsReady  = Promise.allSettled(critical.map(waitForImage));
-        await Promise.race([ Promise.all([fontsReady, imgsReady]), new Promise(r=>setTimeout(r,MAX_WAIT)) ]);
-        const elapsed = performance.now() - start;
-        const wait = Math.max(0, MIN_SHOW - elapsed);
-        setTimeout(()=>{
-          if(logo){ logo.classList.remove('loop'); logo.classList.add('finalize'); }
-          setTimeout(()=>{ pre.classList.add('hidden'); pre.addEventListener('transitionend',()=>pre.remove(),{once:true}); }, 380);
-        }, wait);
-      })();
+      const done = () => {
+        if(logo){ logo.classList.remove('loop'); logo.classList.add('finalize'); }
+        setTimeout(()=>{ pre.classList.add('hidden'); pre.addEventListener('transitionend',()=>pre.remove(),{once:true}); }, 380);
+      };
+      // krótki timeout + fonts (wystarczy na tej podstronie)
+      Promise.race([
+        (document.fonts && document.fonts.ready) ? document.fonts.ready : Promise.resolve(),
+        new Promise(r=>setTimeout(r,1200))
+      ]).then(done);
     })();
 
-    // zdejmij klasę preload po pełnym załadowaniu — żeby reveal też zadziałał na wideo/poster
-    window.addEventListener('load', ()=>{ requestAnimationFrame(()=> document.body.classList.remove('preload')); });
-
-    // Lazy-hydration video sources
+    /* Lazy-hydrate wideo po dojściu do sekcji */
     (() => {
       const v = document.querySelector('.media-16x9 > video');
       if(!v) return;
@@ -274,111 +266,69 @@
       io.observe(v);
     })();
 
-    // IMAGES for gallery/lightbox
-    const IMAGES = [
-      '/assets/work/s1.jpg','/assets/work/s2.jpg','/assets/work/s3.jpg',
-      '/assets/work/s4.jpg','/assets/work/s5.jpg','/assets/work/s6.jpg','/assets/work/s7.jpg'
-    ];
+    /* Miniatury → Lightbox */
+    (() => {
+      const IMAGES = [
+        '/assets/work/s1.jpg','/assets/work/s2.jpg','/assets/work/s3.jpg',
+        '/assets/work/s4.jpg','/assets/work/s5.jpg','/assets/work/s6.jpg','/assets/work/s7.jpg'
+      ];
 
-    // Build 3-up gallery + thumbs below video (as preview)
-    (function(){
-      const gallery = document.getElementById('gallery');
-      const thumbs  = document.getElementById('thumbs');
+      const thumbs   = document.getElementById('thumbs');
+      const overlay  = document.getElementById('lightbox');
+      const imgEl    = document.getElementById('lbImg');
+      const prevBtn  = document.getElementById('lbPrev');
+      const nextBtn  = document.getElementById('lbNext');
+      const closeBtn = document.getElementById('lbClose');
 
-      // pokaż 3 pierwsze jako „kafelki”
-      IMAGES.slice(0,3).forEach((src,i)=>{
-        const b=document.createElement('button');
-        b.className=`frame reveal ${['from-left','from-bottom','from-right'][i]} delay-${i+1}`;
-        b.type='button';
-        b.innerHTML=`<img src="${src}" alt="SENSE — photo ${i+1}">`;
-        b.addEventListener('click', ()=> openLightbox(i));
-        gallery.appendChild(b);
+      let index = 0;
+
+      // Zbuduj rząd miniaturek
+      IMAGES.forEach((src, i) => {
+        const b = document.createElement('button');
+        b.className = 'thumb'; b.type='button'; b.setAttribute('aria-label',`Open photo ${i+1}`);
+        b.innerHTML = `<img src="${src}" alt="">`;
+        b.addEventListener('click', () => openLightbox(i));
+        thumbs.appendChild(b);
       });
 
-      // rząd miniaturek (do lightboxa)
-      IMAGES.forEach((src,i)=>{
-        const t=document.createElement('button');
-        t.className='thumb'; t.type='button';
-        t.innerHTML=`<img src="${src}" alt="">`;
-        t.addEventListener('click', ()=> openLightbox(i));
-        thumbs.appendChild(t);
+      function show(i){
+        index = (i + IMAGES.length) % IMAGES.length;
+        imgEl.src = IMAGES[index];
+        thumbs.querySelectorAll('.thumb').forEach((t, k)=> t.classList.toggle('active', k === index));
+      }
+      function openLightbox(i=0){
+        overlay.classList.add('open');
+        document.body.style.overflow='hidden';
+        show(i);
+        imgEl.focus({preventScroll:true});
+      }
+      function closeLightbox(){
+        overlay.classList.remove('open');
+        document.body.style.overflow='';
+      }
+      function go(delta){ show(index + delta); }
+
+      prevBtn.addEventListener('click', ()=>go(-1));
+      nextBtn.addEventListener('click', ()=>go(1));
+      closeBtn.addEventListener('click', closeLightbox);
+      overlay.addEventListener('click', (e)=>{ if(e.target === overlay) closeLightbox(); });
+      window.addEventListener('keydown', (e)=>{
+        if(!overlay.classList.contains('open')) return;
+        if(e.key === 'Escape') closeLightbox();
+        if(e.key === 'ArrowRight') go(1);
+        if(e.key === 'ArrowLeft')  go(-1);
       });
     })();
 
-    // Lightbox with thumbs (same behavior as other case pages)
-    const overlay = document.getElementById('lightbox');
-    const track   = document.getElementById('lbTrack');
-    const tbar    = document.getElementById('lbThumbs');
-    const btnPrev = document.querySelector('.lb-prev');
-    const btnNext = document.querySelector('.lb-next');
-    const btnClose= document.getElementById('lbClose');
-    let index = 0;
-
-    function renderTrack(){
-      if(track.childElementCount) return;
-      IMAGES.forEach((src,i)=>{
-        const img=new Image();
-        img.src=src; img.alt=`Photo ${i+1}`;
-        track.appendChild(img);
-
-        // build lightbox thumbs
-        const th=document.createElement('button');
-        th.className='thumb lb-thumb'; th.type='button';
-        th.innerHTML=`<img src="${src}" alt="">`;
-        th.addEventListener('click', ()=> jumpTo(i,'auto'));
-        tbar.appendChild(th);
-      });
-    }
-    function updateThumbsActive(){
-      const items = tbar.querySelectorAll('.lb-thumb');
-      items.forEach((el,i)=> el.classList.toggle('active', i===index));
-      const active = items[index];
-      if(active){
-        const center = active.offsetLeft - (tbar.clientWidth/2 - active.clientWidth/2);
-        tbar.scrollTo({ left: Math.max(0, center), behavior:'smooth' });
-      }
-    }
-    function jumpTo(i, behavior='smooth'){
-      index = (i + IMAGES.length) % IMAGES.length;
-      track.scrollTo({ left: track.clientWidth * index, behavior });
-      updateThumbsActive();
-    }
-    function openLightbox(i=0){
-      renderTrack();
-      overlay.classList.add('open');
-      jumpTo(i, 'auto');
-      track.focus({preventScroll:true});
-      document.body.style.overflow='hidden';
-    }
-    function closeLightbox(){
-      overlay.classList.remove('open');
-      document.body.style.overflow='';
-    }
-    function go(delta){ jumpTo(index + delta); }
-
-    btnPrev.addEventListener('click', ()=>go(-1));
-    btnNext.addEventListener('click', ()=>go(1));
-    btnClose.addEventListener('click', closeLightbox);
-    overlay.addEventListener('click', (e)=>{ if(e.target===overlay) closeLightbox(); });
-    window.addEventListener('keydown', (e)=>{
-      if(!overlay.classList.contains('open')) return;
-      if(e.key==='Escape') closeLightbox();
-      if(e.key==='ArrowRight') go(1);
-      if(e.key==='ArrowLeft')  go(-1);
-    });
-    track.addEventListener('scroll', ()=>{
-      index = Math.round(track.scrollLeft / track.clientWidth);
-      updateThumbsActive();
-    });
-
-    // normalize credits speed
-    (function(){
+    /* Credits – dopasuj prędkość */
+    (() => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       const PX_PER_SEC = 80, MIN_SEC = 12;
       function normalize(){
         document.querySelectorAll('.credits').forEach(c=>{
-          const t=c.querySelector('.credits-track'); if(!t) return;
-          const dist=t.scrollWidth/2; const dur=Math.max(MIN_SEC, dist/PX_PER_SEC);
+          const t = c.querySelector('.credits-track'); if(!t) return;
+          const dist = t.scrollWidth / 2;
+          const dur  = Math.max(MIN_SEC, dist / PX_PER_SEC);
           t.style.setProperty('--speed', `${dur}s`);
         });
       }
@@ -386,82 +336,5 @@
       addEventListener('resize', normalize);
     })();
   </script>
-  <script>
-(() => {
-  /* ===== Lazy-hydrate wideo po dojściu do sekcji ===== */
-  const videos = document.querySelectorAll('.media-16x9 > video');
-  function hydrateVideo(v){
-    const sources = v.querySelectorAll('source[data-src]');
-    sources.forEach(s => { s.src = s.dataset.src; s.removeAttribute('data-src'); });
-    v.load();
-  }
-  if ('IntersectionObserver' in window) {
-    const io = new IntersectionObserver((entries, obs)=>{
-      entries.forEach(entry=>{
-        if (!entry.isIntersecting) return;
-        hydrateVideo(entry.target);
-        obs.unobserve(entry.target);
-      });
-    }, { rootMargin:'200px 0px' });
-    videos.forEach(v => io.observe(v));
-  } else {
-    videos.forEach(hydrateVideo);
-  }
-
-  /* ===== Galeria miniatur → Lightbox ===== */
-  const IMAGES = [
-    '/assets/work/s1.jpg','/assets/work/s2.jpg','/assets/work/s3.jpg',
-    '/assets/work/s4.jpg','/assets/work/s5.jpg','/assets/work/s6.jpg','/assets/work/s7.jpg'
-  ];
-
-  const thumbs = document.getElementById('thumbs');
-  const overlay = document.getElementById('lightbox');
-  const imgEl   = document.getElementById('lbImg');
-  const prevBtn = document.getElementById('lbPrev');
-  const nextBtn = document.getElementById('lbNext');
-  const closeBtn= document.getElementById('lbClose');
-
-  let index = 0;
-
-  // zbuduj rząd miniaturek
-  IMAGES.forEach((src, i) => {
-    const b = document.createElement('button');
-    b.className = 'thumb'; b.type='button'; b.setAttribute('aria-label',`Open photo ${i+1}`);
-    b.innerHTML = `<img src="${src}" alt="">`;
-    b.addEventListener('click', () => openLightbox(i));
-    thumbs.appendChild(b);
-  });
-
-  function show(i){
-    index = (i + IMAGES.length) % IMAGES.length;
-    imgEl.src = IMAGES[index];
-    // aktywna miniatura
-    thumbs.querySelectorAll('.thumb').forEach((t, k)=> t.classList.toggle('active', k === index));
-  }
-  function openLightbox(i=0){
-    overlay.classList.add('open');
-    document.body.classList.add('no-scroll');
-    show(i);
-    imgEl.focus({preventScroll:true});
-  }
-  function closeLightbox(){
-    overlay.classList.remove('open');
-    document.body.classList.remove('no-scroll');
-  }
-  function go(delta){ show(index + delta); }
-
-  prevBtn.addEventListener('click', ()=>go(-1));
-  nextBtn.addEventListener('click', ()=>go(1));
-  closeBtn.addEventListener('click', closeLightbox);
-  overlay.addEventListener('click', (e)=>{ if(e.target === overlay) closeLightbox(); });
-  window.addEventListener('keydown', (e)=>{
-    if(!overlay.classList.contains('open')) return;
-    if(e.key === 'Escape') closeLightbox();
-    if(e.key === 'ArrowRight') go(1);
-    if(e.key === 'ArrowLeft')  go(-1);
-  });
-})();
-</script>
-
 </body>
 </html>
