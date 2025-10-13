@@ -41,52 +41,55 @@
     .section-link:hover{ text-decoration:underline }
 
     /* title */
-    .title{ font-family:"Archivo Black",system-ui,sans-serif; text-align:center; font-size:clamp(44px,10vw,112px); line-height:1.05; margin: clamp(24px,6vh,48px) 0 }
+    /* tytuł – mniejszy, żeby trzymał jedną linię na desktopie */
+.title{
+  font-family:"Archivo Black",system-ui,sans-serif;
+  text-align:center;
+  font-size: clamp(36px, 6.2vw, 64px);
+  line-height:1.05;
+  margin: clamp(18px,4vh,28px) 0 18px;
+}
+    /* proporcje 16:9 dla wideo */
+.media-16x9{
+  position:relative; width:100%; aspect-ratio:16/9;
+  background:#000; border-radius:8px; overflow:hidden;
+}
+.media-16x9 video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
 
-    /* responsive 16:9 media */
-    .media-16x9{ position:relative; width:100%; aspect-ratio:16/9; background:#000; border-radius:8px; overflow:hidden }
-    .media-16x9 video{ position:absolute; inset:0; width:100%; height:100%; display:block }
+/* rząd miniaturek */
+.thumbs{
+  display:flex; gap:10px; justify-content:center;
+  margin: 14px 0 8px;
+}
+.thumb{
+  appearance:none; border:0; padding:0; background:transparent; cursor:pointer;
+  width:56px; height:56px; border-radius:8px; overflow:hidden;
+  outline:2px solid transparent; opacity:.9;
+}
+.thumb img{ display:block; width:100%; height:100%; object-fit:cover }
+.thumb:focus-visible{ outline-color:#000 }
+.thumb.active{ opacity:1; outline-color:#000 }
 
-    /* thumbs row (under media) */
-    .thumbs{ display:flex; gap:10px; justify-content:center; margin:18px 0 6px }
-    .thumb{ appearance:none; border:0; padding:0; background:transparent; cursor:pointer; border-radius:8px; overflow:hidden; width:56px; height:56px; outline:2px solid transparent; opacity:.85 }
-    .thumb img{ width:100%; height:100%; object-fit:cover; display:block }
-    .thumb:focus-visible{ outline-color:#000 }
-    .thumb.active{ opacity:1; outline-color:#000 }
+/* PROSTY, ŁADNY LIGHTBOX: jedno zdjęcie na środku + strzałki */
+.lightbox{
+  position:fixed; inset:0; z-index:50; display:none;
+  align-items:center; justify-content:center; gap:12px;
+  background:rgba(0,0,0,.75); padding:24px;
+}
+.lightbox.open{ display:flex }
+.lb-stage{
+  position:relative; width:min(1200px,96vw); height:min(86vh,900px);
+  display:grid; place-items:center; background:#111;
+}
+.lb-stage img{ max-width:100%; max-height:100%; object-fit:contain; display:block; background:#111 }
+.lb-btn{
+  appearance:none; border:0; background:rgba(255,255,255,.85); color:#111;
+  width:42px; height:42px; border-radius:999px; font-size:24px;
+  display:grid; place-items:center; cursor:pointer;
+}
+.lb-btn:hover{ background:#fff }
+.lb-close{ position:absolute; top:16px; right:16px }
 
-    /* 3-up gallery */
-    .gallery{ display:grid; gap:var(--gap); grid-template-columns:repeat(3,1fr); align-items:stretch }
-    @media (max-width:1000px){ .gallery{ grid-template-columns:repeat(2,1fr) } }
-    @media (max-width:640px){ .gallery{ grid-template-columns:1fr } }
-    .frame{ appearance:none; border:0; padding:0; margin:0; background:transparent; line-height:0; cursor:pointer; display:block }
-    .frame img{ display:block; width:100%; height:100%; object-fit:cover }
-
-    /* meta */
-    .meta{ text-align:center; margin:16px 0 8px }
-    .role{ font-family:"Archivo Black",system-ui,sans-serif; font-size:clamp(22px,3vw,32px); margin: 18px 0 6px }
-    .desc{ max-width:900px; margin:10px auto 0; font-size:clamp(14px,1.4vw,16px) }
-
-    /* credits marquee */
-    .credits{ position:relative; overflow:hidden; margin: clamp(10px, 3vh, 22px) 0 0 }
-    .credits::before,.credits::after{ content:""; position:absolute; top:0; bottom:0; width:64px; pointer-events:none }
-    .credits::before{ left:0;  background:linear-gradient(to right, var(--bg), transparent) }
-    .credits::after { right:0; background:linear-gradient(to left,  var(--bg), transparent) }
-    .credits-track{ display:flex; width:max-content; gap:64px; animation:marquee var(--speed,22s) linear infinite; will-change:transform }
-    .credits:hover .credits-track{ animation-play-state:paused }
-    .credits-line{ white-space:nowrap; color:#9aa0a6; font-style:italic; font-size:clamp(14px,1.8vw,20px); letter-spacing:.2px }
-    @keyframes marquee{ from{ transform:translateX(0) } to{ transform:translateX(-50%) } }
-
-    /* lightbox */
-    .lightbox{ position:fixed; inset:0; z-index:50; display:none; align-items:center; justify-content:center; gap:8px; background:rgba(0,0,0,.75); padding:24px }
-    .lightbox.open{ display:flex }
-    .lb-track{ position:relative; width:min(1200px,96vw); height:min(86vh,900px); overflow-x:auto; scroll-snap-type:x mandatory; display:flex; gap:0; background:#111 }
-    .lb-track img{ flex:0 0 100%; height:100%; object-fit:contain; scroll-snap-align:center; background:#111 }
-    .lb-btn{ appearance:none; border:0; background:rgba(255,255,255,.85); color:#111; width:42px; height:42px; border-radius:999px; font-size:24px; display:grid; place-items:center; cursor:pointer }
-    .lb-btn:hover{ background:#fff }
-    .lb-close{ position:absolute; top:16px; right:16px }
-    .lb-prev,.lb-next{ align-self:center }
-    .lb-prev{ order:-1 }.lb-next{ order:2 }
-    @media (max-width: 900px){ .lb-thumbs{ display:none } }
 
     /* footer */
     footer{ margin-top:auto; border-top:1px solid #e5e5e5 }
@@ -143,37 +146,44 @@
   <main class="container">
     <h1 class="title reveal from-bottom">SENSE by Kaja Mann</h1>
 
-    <!-- Video -->
-    <div class="media-16x9 reveal from-bottom delay-1">
-      <video playsinline preload="metadata" poster="/assets/work/sense-poster.jpg" controls>
-        <!-- ładowane leniwie przez JS -->
-        <source data-src="/assets/work/sense.webm" type="video/webm">
-        <source data-src="/assets/work/sense.mp4"  type="video/mp4">
-      </video>
-    </div>
+<!-- WIDEO -->
+<div class="media-16x9 reveal from-bottom delay-1">
+  <video playsinline preload="metadata" poster="/assets/work/sense-poster.jpg" controls>
+    <source data-src="/assets/work/sense.webm" type="video/webm">
+    <source data-src="/assets/work/sense.mp4"  type="video/mp4">
+  </video>
+</div>
 
-    <!-- Opis -->
-    <div class="meta reveal from-bottom delay-2">
-      <p class="role">art direction · styling</p>
-      <p class="desc">
-        the sense collection by kaja mann explores clothing as a multisensory experience, using natural linen and botanical dyes to connect the wearer with nature. the film translates that philosophy into a visual narrative of mindful dressing and calm presence.
-      </p>
-      <p class="desc">
-        as art director and stylist, i built the visual world around the collection – shaping its mood, selecting locations, and casting models to reflect its organic character. i styled each look to harmonize with the setting – heath fields and an apple orchard – and worked closely with the production team to ensure every detail aligned with the film’s atmosphere and intention.
-      </p>
-    </div>
+<!-- MINIATURY GALERII (TUŻ POD WIDEO) -->
+<div class="thumbs reveal from-bottom delay-2" id="thumbs" aria-label="Miniatures"></div>
 
-    <!-- 3 miniatury + klik do lightboxa -->
-    <div class="gallery" id="gallery"></div>
-    <div class="thumbs reveal from-bottom delay-3" id="thumbs" aria-label="Miniatures"></div>
+<!-- OPIS -->
+<div class="meta reveal from-bottom delay-3">
+  <p class="case-role">art direction · styling</p>
+  <p class="desc">
+    the sense collection by kaja mann explores clothing as a multisensory experience, using natural linen and botanical dyes to connect the wearer with nature. the film translates that philosophy into a visual narrative of mindful dressing and calm presence.
+  </p>
+  <p class="desc">
+    as art director and stylist, i built the visual world around the collection – shaping its mood, selecting locations, and casting models to reflect its organic character. i styled each look to harmonize with the setting – heath fields and an apple orchard – and worked closely with the production team to ensure every detail aligned with the film’s atmosphere and intention.
+  </p>
+</div>
 
-    <!-- Credits -->
-    <div class="credits reveal from-bottom delay-4" aria-label="Project credits">
-      <div class="credits-track">
-        <div class="credits-line">anna ryń – kaja mann – natalia kraskowska – kinga mróz – youssef mongach</div>
-        <div class="credits-line" aria-hidden="true">anna ryń – kaja mann – natalia kraskowska – kinga mróz – youssef mongach</div>
-      </div>
-    </div>
+<!-- CREDITS -->
+<div class="credits reveal from-bottom delay-4" aria-label="Project credits">
+  <div class="credits-track" style="--speed: 24s;">
+    <div class="credits-line">anna ryń – kaja mann – natalia kraskowska – kinga mróz – youssef mongach</div>
+    <div class="credits-line" aria-hidden="true">anna ryń – kaja mann – natalia kraskowska – kinga mróz – youssef mongach</div>
+  </div>
+</div>
+    
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox" aria-hidden="true" role="dialog" aria-label="Gallery">
+  <button class="lb-btn" id="lbPrev" aria-label="Previous">‹</button>
+  <div class="lb-stage"><img id="lbImg" alt=""></div>
+  <button class="lb-btn" id="lbNext" aria-label="Next">›</button>
+  <button class="lb-btn lb-close" id="lbClose" aria-label="Close">×</button>
+</div>
+
   </main>
 
   <!-- LIGHTBOX -->
