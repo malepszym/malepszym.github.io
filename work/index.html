@@ -448,6 +448,22 @@
 }
 .link-underline:hover::after{ width:100%; }
 
+    /* --- SENSE: prosty responsywny wrapper 16:9 pod <video> --- */
+.media-16x9{
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 8px;
+  overflow: hidden;
+}
+.media-16x9 > video{
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;   /* zmień na 'contain' jeśli nie chcesz cropu */
+  display: block; border: 0;
+}
+
 
 </style>
 </head>
@@ -465,7 +481,39 @@
 
   <main class="container">
     <h1 class="page-title reveal from-bottom">PROJECTS</h1>
+<!-- PROJECT — SENSE (native video) -->
+<div class="project-block">
+  <div class="media-16x9 reveal from-bottom">
+    <video
+      playsinline
+      preload="metadata"
+      poster="/assets/work/sense-poster.jpg"
+      controls>
+      <!-- Leniwe ładowanie: używamy data-src zamiast src -->
+      <source data-src="/assets/work/sense.webm" type="video/webm">
+      <source data-src="/assets/work/sense.mp4"  type="video/mp4">
+      Sorry, your browser doesn’t support embedded videos.
+    </video>
+  </div>
 
+  <section class="project-meta reveal from-bottom delay-2">
+    <h2 class="project-title">SENSE by Kaja Mann</h2>
+    <p class="project-roles">styling</p>
+    <a class="more link-underline" href="/work/sense/">learn more</a>
+  </section>
+
+  <div class="credits reveal from-bottom" aria-label="Project credits">
+    <div class="credits-track">
+      <div class="credits-line">
+        Anna Ryń – Kaja Mann – Natalia Kraskowska – Kinga Mróz – Youssef Mongach
+      </div>
+      <div class="credits-line" aria-hidden="true">
+        Anna Ryń – Kaja Mann – Natalia Kraskowska – Kinga Mróz – Youssef Mongach
+      </div>
+    </div>
+  </div>
+</div>
+    
     <!-- PROJECT 1 — Remains -->
     <div class="project-block">
       <div class="gallery">
@@ -889,5 +937,33 @@
   });
 })();
 </script>
+  <script>
+(() => {
+  const videos = document.querySelectorAll('.media-16x9 > video');
+  if (!videos.length) return;
+
+  function hydrateVideo(v){
+    const sources = v.querySelectorAll('source[data-src]');
+    sources.forEach(s => { s.src = s.dataset.src; s.removeAttribute('data-src'); });
+    v.load();
+  }
+
+  if (!('IntersectionObserver' in window)) {
+    videos.forEach(hydrateVideo);
+    return;
+  }
+
+  const io = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      hydrateVideo(entry.target);
+      obs.unobserve(entry.target);
+    });
+  }, { rootMargin: '200px 0px' });
+
+  videos.forEach(v => io.observe(v));
+})();
+</script>
+
 </body>
 </html>
