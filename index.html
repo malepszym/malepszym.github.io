@@ -162,7 +162,24 @@ footer .socials .sep{ opacity:.6; user-select:none }
 @media (max-width:520px){
   footer .foot{ justify-content:center; gap:8px }
 }
-<script type="application/ld+json">
+  /* tagline na stronie głównej */
+.roleline{
+  text-align:center;
+  font-family: "Archivo Black", system-ui, sans-serif;
+  font-weight: 400;
+  font-size: clamp(18px, 2.6vw, 28px);
+  line-height: 1.25;
+  letter-spacing: .2px;
+  color: var(--fg);
+  margin: 10px 0 0;
+}
+
+/* na desktopie spróbuj trzymać w jednej linii */
+@media (min-width: 900px){
+  .roleline{ white-space: nowrap }
+}
+  </style>
+  <script type="application/ld+json">
 {
   "@context":"https://schema.org",
   "@type":"Person",
@@ -175,7 +192,6 @@ footer .socials .sep{ opacity:.6; user-select:none }
   ]
 }
 </script>
-  </style>
 </head>
 <body>
   <div id="preloader" role="status" aria-live="polite">
@@ -190,6 +206,9 @@ footer .socials .sep{ opacity:.6; user-select:none }
       <span class="reveal d2">martyna malepszy</span>
       <span class="reveal d2">(she/her)</span>
     </div>
+     <p class="roleline reveal d3">
+    creative producer with a focus on brand, art direction & styling
+  </p>
   </header>
 
   <main class="split container">
