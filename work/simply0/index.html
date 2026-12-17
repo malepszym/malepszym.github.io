@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Simply 0 — malepszym</title>
+  <meta name="description" content="Simply 0 — photoshoot production &amp; styling by Martyna Malepszy.">
+  <link rel="canonical" href="https://malepszym.github.io/work/simply0/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Simply 0 — malepszym">
+  <meta property="og:description" content="Photoshoot production &amp; styling.">
+  <meta property="og:url" content="https://malepszym.github.io/work/simply0/">
+  <meta property="og:image" content="https://malepszym.github.io/assets/work/simply1.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+  <meta name="theme-color" content="#eeeeee">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600&family=Space+Mono&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add('js','loading');</script>
+  <style>
+    :root{--bg:#eee;--fg:#111;--muted:#9aa0a6;--maxw:1200px;--gap:28px;--offset:6px;--underline:3px}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,Arial,sans-serif;line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
+    .container{max-width:var(--maxw);width:100%;margin:0 auto;padding:clamp(16px,3vw,32px)}
+    .top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .back{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:inherit;font-family:"Archivo Black",system-ui,sans-serif;font-size:22px}
+    .arrow{font-size:28px;line-height:1}
+    .section-link{color:#777;font-weight:600;text-decoration:none}
+    .title{font-family:"Archivo Black",system-ui,sans-serif;text-align:center;font-size:clamp(44px,10vw,112px);line-height:1.05;margin:clamp(20px,5vh,44px) 0}
+    .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
+    .frame{position:relative;display:block;aspect-ratio:3/4;overflow:hidden;padding:0;border:0;background:#ddd;cursor:pointer}
+    .frame img{display:block;width:100%;height:100%;object-fit:cover;transition:filter .25s ease}
+    .frame:hover img,.frame:focus-visible img{filter:grayscale(100%) brightness(.72)}
+    .see-more{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:white;font-family:"Archivo Black",system-ui,sans-serif;font-size:clamp(16px,2.2vw,22px);opacity:0;transition:opacity .25s ease}
+    .frame:hover .see-more,.frame:focus-visible .see-more{opacity:1}
+    .thumbs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:18px 0 6px}
+    .thumb{appearance:none;padding:0;border:0;background:#ddd;cursor:pointer;border-radius:6px;overflow:hidden;width:clamp(36px,6vw,56px);aspect-ratio:1;opacity:.8;transition:opacity .2s ease;flex:0 0 auto}
+    .thumb img{display:block;width:100%;height:100%;object-fit:cover}
+    .thumb:hover,.thumb.active{opacity:1}
+    .thumb.active{outline:2px solid currentColor;outline-offset:2px}
+    button:focus-visible,a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+    .meta{text-align:center;margin:18px 0 8px}
+    .case-role{font-family:"Archivo Black",system-ui,sans-serif;font-size:clamp(18px,3vw,28px);line-height:1.2;margin:0 0 12px}
+    .desc{font-family:"Space Mono",monospace;font-size:clamp(13px,1.35vw,15px);line-height:1.75;max-width:1000px;margin:12px auto 0}
+    .credits{position:relative;overflow:hidden;margin:clamp(10px,3vh,22px) 0 0}
+    .credits::before,.credits::after{content:"";position:absolute;top:0;bottom:0;width:64px;pointer-events:none;z-index:1}
+    .credits::before{left:0;background:linear-gradient(to right,var(--bg),transparent)}
+    .credits::after{right:0;background:linear-gradient(to left,var(--bg),transparent)}
+    .credits-track,.credits-group{display:flex;width:max-content;flex:none}
+    .credits-track.ready{animation:marquee var(--speed,24s) linear infinite}
+    .credits:hover .credits-track{animation-play-state:paused}
+    .credits-line{white-space:nowrap;color:var(--muted);font-style:italic;font-size:clamp(14px,1.8vw,22px);letter-spacing:.2px;padding-right:64px;flex:none}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+    .cta-collab{text-align:center;margin:clamp(28px,8vh,64px) 0}
+    .collab-link{display:inline-block;font-family:"Archivo Black",system-ui,sans-serif;font-size:clamp(28px,5vw,46px);line-height:1.05;letter-spacing:.5px;color:var(--fg)}
+    .link-underline{position:relative;text-decoration:none}
+    .link-underline::after{content:"";position:absolute;left:0;bottom:calc(-1 * var(--offset));height:var(--underline);width:0;background:currentColor;transition:width .25s ease}
+    .link-underline:hover::after,.link-underline:focus-visible::after{width:100%}
+    /* One large photo at a time; no invisible gallery or scroll-index conflicts. */
+    .lightbox{position:fixed;inset:0;margin:0;border:0;padding:16px;width:100%;max-width:none;height:100%;max-height:none;background:transparent;color:#fff;overflow:hidden}
+    .lightbox:not([open]){display:none}
+    .lightbox[open]{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;grid-template-rows:minmax(0,1fr) auto;align-items:center;gap:12px;padding-top:64px}
+    .lightbox::backdrop{background:rgba(0,0,0,.84)}
+    .lb-stage{height:100%;width:100%;min-height:0;min-width:0;display:grid;place-items:center}
+    .lb-stage img{width:100%;height:100%;min-height:0;object-fit:contain;display:block}
+    .lb-btn{appearance:none;border:0;background:rgba(255,255,255,.9);color:#111;width:42px;height:42px;border-radius:999px;font-size:28px;line-height:1;display:grid;place-items:center;cursor:pointer;padding:0}
+    .lb-btn:hover{background:#fff}
+    .lb-close{position:absolute;top:12px;right:16px}
+    .lb-thumbs{grid-column:1/-1;display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:0 auto 4px;max-width:100%}
+    .lb-thumbs .thumb{width:clamp(30px,5vw,60px);color:#fff}
+    body.no-scroll{overflow:hidden}
+    /* Reveal starts when the preloader is gone, not behind it. */
+    .js .reveal{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+    .js .reveal.from-left{transform:translateX(-24px)}
+    .js .reveal.from-right{transform:translateX(24px)}
+    .js .reveal.in{opacity:1;transform:none}
+    .delay-1{transition-delay:.10s!important}.delay-2{transition-delay:.22s!important}.delay-3{transition-delay:.34s!important}.delay-4{transition-delay:.46s!important}
+    #preloader{display:none}
+    .js #preloader{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--bg);color:var(--fg);transition:opacity .4s ease,visibility .4s ease}
+    .js #preloader.hidden{opacity:0;visibility:hidden;pointer-events:none}
+    #preloader svg{width:clamp(120px,26vw,260px);max-width:260px;height:auto;display:block}
+    #preloader .mm{font-family:"Archivo Black",system-ui,sans-serif;font-size:180px;fill:transparent;stroke:currentColor;stroke-width:10;stroke-linejoin:round;paint-order:stroke fill;stroke-dasharray:1400;stroke-dashoffset:1400;animation:mm-seq 2.2s ease-in-out infinite}
+    #preloader .mm.finalize{animation:mm-fill-final .35s ease-out forwards}
+    @keyframes mm-seq{0%{stroke-dashoffset:1400;fill:transparent}40%{stroke-dashoffset:0;fill:transparent}58%,72%{fill:currentColor}90%{fill:transparent}100%{stroke-dashoffset:1400;fill:transparent}}
+    @keyframes mm-fill-final{to{stroke-dashoffset:0;fill:currentColor}}
+    footer{margin-top:auto;border-top:1px solid #e5e5e5}
+    footer .container{color:var(--muted);font-size:14px}
+    footer .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    footer .socials{display:flex;align-items:center;gap:10px}
+    footer .socials a{color:inherit;text-decoration:none}
+    footer .socials a:hover{text-decoration:underline}
+    footer .sep{opacity:.6}
+    @media(max-width:1000px){.gallery{gap:16px}}
+    @media(max-width:640px){.js .reveal.from-left,.js .reveal.from-right{transform:translateY(16px)}.js .reveal.in{transform:none}.gallery{grid-template-columns:1fr;gap:14px}.top .back{font-size:18px}.credits::before,.credits::after{width:24px}.lightbox[open]{grid-template-columns:34px minmax(0,1fr) 34px;gap:6px;padding:60px 8px 12px}.lb-btn{width:34px;height:34px;font-size:24px}footer .foot{justify-content:center}}
+    @media(prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}.credits-track.ready{animation:none}.credits{overflow:auto}.credits::before,.credits::after{display:none}#preloader .mm,#preloader .mm.finalize{animation:none;stroke-dashoffset:0;fill:currentColor}.link-underline::after{transition:none}}
+  </style>
+</head>
+<body>
+  <div id="preloader" role="status" aria-label="Loading">
+    <svg viewBox="0 0 600 240" width="240" height="96" aria-hidden="true"><text x="50%" y="58%" text-anchor="middle" class="mm">mm</text></svg>
+  </div>
+  <header class="container top">
+    <a class="back" href="/work/" aria-label="Back to work"><span class="arrow">←</span><span>malepszym</span></a>
+    <a class="section-link link-underline" href="/work/">work</a>
+  </header>
+  <main class="container">
+    <h1 class="title reveal">Simply 0</h1>
+    <!-- Three main images -->
+    <div class="gallery">
+      <button class="frame reveal from-left delay-1" type="button" data-index="0" aria-label="Open photo 1"><img src="/assets/work/simply1.jpg" alt="Simply 0 — photo 1" fetchpriority="high"><span class="see-more" aria-hidden="true">see more</span></button>
+      <button class="frame reveal delay-2" type="button" data-index="1" aria-label="Open photo 2"><img src="/assets/work/simply2.jpg" alt="Simply 0 — photo 2"><span class="see-more" aria-hidden="true">see more</span></button>
+      <button class="frame reveal from-right delay-3" type="button" data-index="2" aria-label="Open photo 3"><img src="/assets/work/simply3.jpg" alt="Simply 0 — photo 3"><span class="see-more" aria-hidden="true">see more</span></button>
+    </div>
+    <!-- All seven thumbnails -->
+    <div class="thumbs reveal delay-2" id="thumbs" aria-label="Photo thumbnails"></div>
+    <section class="meta reveal delay-3">
+      <p class="case-role">photoshoot production · styling</p>
+      <p class="desc">for Simply 0, a non-alcoholic wine brand, i worked across photoshoot production and styling, bringing the brand’s communication direction into a visual setting. the shoot was an opportunity to translate the brand’s personality into imagery that feels contemporary, approachable and naturally integrated into everyday life.</p>
+      <p class="desc">combining my involvement in the brand’s wider communication strategy with hands-on production and styling, i helped shape a visual narrative that connects the product with the lifestyle it represents.</p>
+    </section>
+    <div class="credits reveal delay-4" aria-label="Project credits">
+      <div class="credits-track" id="creditsTrack">
+        <div class="credits-group"><div class="credits-line" id="creditsNames">iwona przewięzikowska – monika rybicka – kaja mann – katarzyna paprocka – monika malepszy – kamil niziński</div></div>
+      </div>
+    </div>
+    <section class="cta-collab reveal">
+      <a class="collab-link link-underline" href="/contact/">let’s collab!</a>
+    </section>
+  </main>
+  <dialog class="lightbox" id="lightbox" aria-label="Simply 0 photo gallery">
+    <button class="lb-btn lb-prev" type="button" id="lbPrev" aria-label="Previous photo">‹</button>
+    <div class="lb-stage"><img id="lbImg" alt=""></div>
+    <button class="lb-btn lb-next" type="button" id="lbNext" aria-label="Next photo">›</button>
+    <div class="lb-thumbs" id="lbThumbs" aria-label="Gallery thumbnails"></div>
+    <button class="lb-btn lb-close" type="button" id="lbClose" aria-label="Close gallery" autofocus>×</button>
+  </dialog>
+  <footer>
+    <div class="container foot">
+      <div>© <span id="y"></span> malepszym</div>
+      <nav class="socials" aria-label="Social links">
+        <a href="https://instagram.com/malepszym" target="_blank" rel="noopener noreferrer">instagram</a>
+        <span class="sep">/</span>
+        <a href="https://www.linkedin.com/in/martyna-malepszy-616598207/" target="_blank" rel="noopener noreferrer">linkedin</a>
+      </nav>
+    </div>
+  </footer>
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    /* Preloader + reveal */
+    (() => {
+      const pre = document.getElementById('preloader');
+      const logo = pre.querySelector('.mm');
+      const started = performance.now();
+      function reveal(){
+        const els = document.querySelectorAll('.reveal');
+        if(reduceMotion.matches || !('IntersectionObserver' in window)){
+          els.forEach(el => el.classList.add('in')); return;
+        }
+        const io = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if(entry.isIntersecting){entry.target.classList.add('in');io.unobserve(entry.target);}
+          });
+        }, {threshold:0.01});
+        els.forEach(el => io.observe(el));
+      }
+      const ready = Promise.allSettled([
+        document.fonts ? document.fonts.ready : Promise.resolve(),
+        ...Array.from(document.querySelectorAll('.gallery img'), img => img.decode ? img.decode() : Promise.resolve())
+      ]);
+      Promise.race([ready,new Promise(r => setTimeout(r,3500))]).then(() => {
+        setTimeout(() => {
+          logo.classList.add('finalize');
+          setTimeout(() => {
+            pre.classList.add('hidden');
+            document.documentElement.classList.remove('loading');
+            setTimeout(() => {pre.remove();reveal();},reduceMotion.matches?0:400);
+          },reduceMotion.matches?0:380);
+        },Math.max(0,450-(performance.now()-started)));
+      });
+    })();
+
+    /* Gallery: filenames must match the files in assets/work. */
+    (() => {
+      const IMAGES = [
+        '/assets/work/simply1.jpg','/assets/work/simply2.jpg','/assets/work/simply3.jpg',
+        '/assets/work/simply4.jpg','/assets/work/simply5.jpg','/assets/work/simply6.jpg','/assets/work/simply7.jpg'
+      ];
+      const dialog = document.getElementById('lightbox');
+      const img = document.getElementById('lbImg');
+      const close = document.getElementById('lbClose');
+      const thumbs = document.getElementById('thumbs');
+      const modalThumbs = document.getElementById('lbThumbs');
+      let index = 0, opener = null;
+      function makeThumb(src,i,inside){
+        const b = document.createElement('button');
+        b.className='thumb'; b.type='button'; b.dataset.index=i;
+        b.setAttribute('aria-label',`Show photo ${i+1}`);
+        const picture = document.createElement('img');
+        picture.src=src; picture.alt=''; picture.loading='lazy';
+        b.appendChild(picture);
+        b.addEventListener('click',() => inside ? show(i) : open(i,b));
+        return b;
+      }
+      IMAGES.forEach((src,i) => {thumbs.appendChild(makeThumb(src,i,false));modalThumbs.appendChild(makeThumb(src,i,true));});
+      function show(i){
+        index=(i+IMAGES.length)%IMAGES.length;
+        img.src=IMAGES[index]; img.alt=`Simply 0 — photo ${index+1} of ${IMAGES.length}`;
+        modalThumbs.querySelectorAll('.thumb').forEach((b,k) => {
+          b.classList.toggle('active',k===index);
+          if(k===index) b.setAttribute('aria-current','true'); else b.removeAttribute('aria-current');
+        });
+      }
+      function open(i,button){
+        opener=button; show(i); dialog.showModal(); document.body.classList.add('no-scroll'); close.focus();
+      }
+      document.querySelectorAll('.gallery .frame').forEach(b => b.addEventListener('click',() => open(Number(b.dataset.index),b)));
+      document.getElementById('lbPrev').addEventListener('click',() => show(index-1));
+      document.getElementById('lbNext').addEventListener('click',() => show(index+1));
+      close.addEventListener('click',() => dialog.close());
+      dialog.addEventListener('click',e => {if(e.target===dialog) dialog.close();});
+      dialog.addEventListener('close',() => {document.body.classList.remove('no-scroll');if(opener) opener.focus({preventScroll:true});});
+      dialog.addEventListener('keydown',e => {
+        if(e.key==='ArrowRight'){e.preventDefault();show(index+1);}
+        if(e.key==='ArrowLeft'){e.preventDefault();show(index-1);}
+      });
+    })();
+
+    /* Credits: two exactly equal groups, each at least as wide as the window. */
+    (() => {
+      const track = document.getElementById('creditsTrack');
+      const container = track.parentElement;
+      const original = document.getElementById('creditsNames');
+      const group = original.parentElement;
+      function copyLine(){const c=original.cloneNode(true);c.removeAttribute('id');c.setAttribute('aria-hidden','true');return c;}
+      function rebuild(){
+        track.classList.remove('ready');
+        track.replaceChildren(group);group.replaceChildren(original);
+        if(reduceMotion.matches)return;
+        const count=Math.max(1,Math.ceil(container.clientWidth/Math.max(1,original.getBoundingClientRect().width)));
+        for(let i=1;i<count;i++)group.appendChild(copyLine());
+        const second=group.cloneNode(true);second.setAttribute('aria-hidden','true');second.querySelectorAll('[id]').forEach(n=>n.removeAttribute('id'));track.appendChild(second);
+        track.style.setProperty('--speed',`${Math.max(12,group.getBoundingClientRect().width/80)}s`);
+        track.classList.add('ready');
+      }
+      rebuild();
+      if(document.fonts)document.fonts.ready.then(rebuild);
+      window.addEventListener('resize',rebuild);
+      reduceMotion.addEventListener('change',rebuild);
+    })();
+  </script>
+</body>
+</html>
